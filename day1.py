@@ -8,20 +8,20 @@ def parse_input():
         return [int(line.strip()) for line in file]
 
 
-def part1(val_count_sorted):
-    return math.prod(v for v, _ in val_count_sorted[-3:])
+def part1(values_counts_sorted):
+    return math.prod(v for v, _ in values_counts_sorted[-3:])
 
 
-def part2(val_count_sorted):
-    return math.prod(v for v, _ in val_count_sorted[:3])
+def part2(values_counts_sorted):
+    return math.prod(v for v, _ in values_counts_sorted[:3])
 
 
 def main() -> None:
     data = parse_input()
     counter = Counter(data)
-    items = sorted(counter.items(), key=lambda item: item[1])
-    print(f"Part 1 answer: {part1(items)}")
-    print(f"Part 2 answer: {part2(items)}")
+    values_counts = sorted(counter.items(), key=lambda value_count: value_count[1])
+    print(f"Part 1 answer: {part1(values_counts)}")
+    print(f"Part 2 answer: {part2(values_counts)}")
 
 
 if __name__ == "__main__":
