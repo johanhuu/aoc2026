@@ -17,12 +17,14 @@ if response.status_code >= 400:
 start = response.text.find("<code>")
 end = response.text.find("</code>")
 with open(f"files/example{day}.txt", "w") as file:
-    file.write(response.text[start + len("<code>") : end])
+    content = response.text[start + len("<code>"): end]
+    file.write(content)
+    print(content)
 
 if len(sys.argv) > 1:
     session_cookie = sys.argv[1]
     response = requests.get(
-        f"https://adventofcode.com/{year}/day/{day}/input",
+        f"{aoc_url}/input",
         cookies={"session": session_cookie},
     )
     if response.status_code >= 400:
