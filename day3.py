@@ -1,9 +1,15 @@
-def parse_input(path):
+from collections.abc import Callable
+
+
+def parse_input(path) -> list[str]:
     with open(path) as file:
         return [line.strip() for line in file]
 
 
-def count_trees(positions, selector):
+def count_trees(
+    positions: set[tuple[int, int]],
+    selector: Callable[[int, int, int, int], set[tuple[int, int]]],
+):
     trees = 0
     for p1 in positions:
         for p2 in positions:
@@ -20,8 +26,8 @@ def count_trees(positions, selector):
     return trees
 
 
-def part1(positions):
-    def find_square(r1, c1, r2, c2):
+def part1(positions) -> int:
+    def find_square(r1, c1, r2, c2) -> set[tuple[int, int]]:
         # Count forward to avoid duplicates
         if r2 != r1 or c2 < c1:
             return set()
@@ -35,8 +41,8 @@ def part1(positions):
     return count_trees(positions, find_square)
 
 
-def part2(positions):
-    def find_skewed_square(r1, c1, r2, c2):
+def part2(positions) -> int:
+    def find_skewed_square(r1, c1, r2, c2) -> set[tuple[int, int]]:
         # Count down + forward to avoid duplicates
         if r2 <= r1 or c2 <= c1:
             return set()
@@ -52,7 +58,7 @@ def part2(positions):
     return count_trees(positions, find_skewed_square) + part1(positions)
 
 
-def main():
+def main() -> None:
     for path in ["example3", "data3"]:
         data = parse_input(f"files/{path}.txt")
         positions = {
