@@ -9,13 +9,10 @@ def parse_input(path) -> list[str]:
 def count_trees(
     positions: set[tuple[int, int]],
     selector: Callable[[int, int, int, int], set[tuple[int, int]]],
-):
+) -> int:
     trees = 0
     for p1 in positions:
-        for p2 in positions:
-            if p1 == p2:
-                continue
-
+        for p2 in positions.difference({p1}):
             r1, c1 = p1
             r2, c2 = p2
 
@@ -49,7 +46,6 @@ def part2(positions) -> int:
 
         dr = r2 - r1
         dc = c2 - c1
-
         p3 = (r1 + dc, c1 - dr)
         p4 = (r2 + dc, c2 - dr)
 
