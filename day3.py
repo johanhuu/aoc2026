@@ -6,21 +6,18 @@ def parse_input(path) -> list[str]:
         return [line.strip() for line in file]
 
 
-def count_trees(
+def count_squares(
     positions: set[tuple[int, int]],
     selector: Callable[[int, int, int, int], set[tuple[int, int]]],
 ) -> int:
-    trees = 0
-    for p1 in positions:
-        for p2 in positions.difference({p1}):
-            r1, c1 = p1
-            r2, c2 = p2
-
-            new_coords = selector(r1, c1, r2, c2)
-            if new_coords and new_coords.issubset(positions):
-                trees += 1
-
-    return trees
+    return sum(
+        1
+        for r1, c1 in positions
+        for r2, c2 in positions
+        if (r1, c1) != (r2, c2)
+        and (new_coords := selector(r1, c1, r2, c2))
+        and new_coords.issubset(positions)
+    )
 
 
 def part1(positions) -> int:
@@ -35,7 +32,7 @@ def part1(positions) -> int:
 
         return {p3, p4}
 
-    return count_trees(positions, find_square)
+    return count_squares(positions, find_square)
 
 
 def part2(positions) -> int:
@@ -51,7 +48,7 @@ def part2(positions) -> int:
 
         return {p3, p4}
 
-    return count_trees(positions, find_skewed_square) + part1(positions)
+    return count_squares(positions, find_skewed_square) + part1(positions)
 
 
 def main() -> None:
