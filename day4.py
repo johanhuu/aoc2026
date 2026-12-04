@@ -14,9 +14,9 @@ def find_minimum_instructions(barcode: str) -> int:
     for i in range(1, n):
         folds = list(chunked(barcode, i))
 
-        for color in zip_longest(*folds, fillvalue="?"):
-            colors = set(color)
-            if len(colors) > 2 or len(colors) == 2 and "?" not in colors:
+        for colors in zip_longest(*folds, fillvalue="?"):
+            combinations = set(colors)
+            if len(combinations) > 2 or len(combinations) == 2 and "?" not in combinations:
                 break
         else:
             # If the last iteration passes the combination is valid
