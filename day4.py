@@ -3,7 +3,7 @@ from itertools import zip_longest
 from more_itertools import chunked
 
 
-def parse_input(path) -> list[str]:
+def parse_input(path: str) -> list[str]:
     with open(path) as file:
         return [line.strip() for line in file]
 

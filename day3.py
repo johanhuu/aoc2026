@@ -1,7 +1,7 @@
 from collections.abc import Callable
 
 
-def parse_input(path) -> list[str]:
+def parse_input(path: str) -> list[str]:
     with open(path) as file:
         return [line.strip() for line in file]
 
@@ -20,7 +20,7 @@ def count_squares(
     )
 
 
-def part1(positions) -> int:
+def part1(positions: set[tuple[int, int]]) -> int:
     def find_square(r1, c1, r2, c2) -> set[tuple[int, int]]:
         # Count forward to avoid duplicates
         if r2 != r1 or c2 < c1:
@@ -35,7 +35,7 @@ def part1(positions) -> int:
     return count_squares(positions, find_square)
 
 
-def part2(positions) -> int:
+def part2(positions: set[tuple[int, int]]) -> int:
     def find_skewed_square(r1, c1, r2, c2) -> set[tuple[int, int]]:
         # Count down + forward to avoid duplicates
         if r2 <= r1 or c2 <= c1:
